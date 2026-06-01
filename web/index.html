@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Interval Fasting</title>
+  <meta name="description" content="Track your intermittent fasting — timer, protocols, stages, history and streaks." />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0c0a09" />
+
+  <!-- iOS "Add to Home Screen" support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Fasting" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- TIMER TAB -->
+    <section class="tab" id="tab-timer">
+      <header class="app-header"><h1>Interval Fasting</h1></header>
+
+      <button class="protocol-banner" id="protocolBanner" type="button">
+        <div>
+          <div class="protocol-name" id="protocolName">16:8</div>
+          <div class="protocol-desc" id="protocolDesc">16h fast, 8h eating</div>
+        </div>
+        <span class="chevron" id="protocolChevron">›</span>
+      </button>
+
+      <div class="ring-wrap">
+        <svg viewBox="0 0 220 220" class="ring">
+          <circle class="ring-track" cx="110" cy="110" r="96" />
+          <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="96"
+                   transform="rotate(-90 110 110)" />
+        </svg>
+        <div class="ring-center">
+          <div class="ring-label" id="ringLabel">Ready to fast</div>
+          <div class="ring-time" id="ringTime">00:00:00</div>
+          <div class="ring-sub" id="ringSub"></div>
+        </div>
+      </div>
+
+      <div class="window-summary hidden" id="windowSummary">
+        <div class="window-col">
+          <div class="window-cap">▶ Started</div>
+          <div class="window-val" id="startTime">—</div>
+        </div>
+        <button class="edit-start" id="editStartBtn" type="button" title="Edit start time">✎</button>
+        <div class="window-col">
+          <div class="window-cap">⚑ Goal</div>
+          <div class="window-val" id="goalTime">—</div>
+        </div>
+      </div>
+
+      <div class="stage-card hidden" id="stageCard">
+        <div class="stage-title" id="stageTitle"></div>
+        <div class="stage-detail" id="stageDetail"></div>
+        <div class="stage-next" id="stageNext"></div>
+      </div>
+
+      <button class="action-btn" id="actionBtn" type="button">Start Fast</button>
+    </section>
+
+    <!-- HISTORY TAB -->
+    <section class="tab hidden" id="tab-history">
+      <header class="app-header">
+        <h1>History</h1>
+        <button class="text-btn" id="clearHistoryBtn" type="button">Clear</button>
+      </header>
+      <div id="historyList"></div>
+      <div class="empty hidden" id="historyEmpty">
+        <div class="empty-icon">📅</div>
+        <p>No fasts yet.<br>Your completed fasts will appear here.</p>
+      </div>
+    </section>
+
+    <!-- STATS TAB -->
+    <section class="tab hidden" id="tab-stats">
+      <header class="app-header"><h1>Stats</h1></header>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-icon">🔥</div><div class="stat-val" id="statStreak">0</div><div class="stat-cap">Current streak</div></div>
+        <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-val" id="statCompleted">0</div><div class="stat-cap">Completed fasts</div></div>
+        <div class="stat-card"><div class="stat-icon">🏆</div><div class="stat-val" id="statLongest">0m</div><div class="stat-cap">Longest fast</div></div>
+        <div class="stat-card"><div class="stat-icon">📈</div><div class="stat-val" id="statAverage">0m</div><div class="stat-cap">Average fast</div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- TAB BAR -->
+  <nav class="tabbar">
+    <button class="tabbtn active" data-tab="timer" type="button"><span>⏱</span>Timer</button>
+    <button class="tabbtn" data-tab="history" type="button"><span>📅</span>History</button>
+    <button class="tabbtn" data-tab="stats" type="button"><span>📊</span>Stats</button>
+  </nav>
+
+  <!-- PROTOCOL PICKER SHEET -->
+  <div class="sheet-backdrop hidden" id="protocolSheet">
+    <div class="sheet">
+      <div class="sheet-head"><h2>Choose a Plan</h2><button class="text-btn" id="closeProtocol" type="button">Done</button></div>
+      <div id="protocolList"></div>
+      <div class="custom-block">
+        <div class="custom-row"><span>Custom fasting window</span><span id="customLabel">16h</span></div>
+        <input type="range" min="12" max="23" step="1" value="16" id="customSlider" />
+        <button class="action-btn small" id="customApply" type="button">Use 16:8</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT START SHEET -->
+  <div class="sheet-backdrop hidden" id="editSheet">
+    <div class="sheet">
+      <div class="sheet-head"><h2>Edit Start Time</h2><button class="text-btn" id="closeEdit" type="button">Cancel</button></div>
+      <input type="datetime-local" id="editStartInput" class="dt-input" />
+      <button class="action-btn" id="saveStart" type="button">Save</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
